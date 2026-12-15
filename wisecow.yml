@@ -23,5 +23,17 @@ spec:
                   imagePullPolicy: Always
                   ports:
                     - containerPort: 4499
+                  readinessProbe:
+                    httpGet:
+                        path: /
+                        port: 4499
+                    initialDelaySeconds: 5
+                    periodSeconds: 5
+                  livenessProbe:
+                    httpGet:
+                        path: /
+                        port: 4499
+                    initialDelaySeconds: 15
+                    periodSeconds: 10
 
                     
