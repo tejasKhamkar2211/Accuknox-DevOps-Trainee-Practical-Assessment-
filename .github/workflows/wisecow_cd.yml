@@ -19,7 +19,7 @@ jobs:
       - name: Connect to EC2 and Deploy
         uses: appleboy/ssh-action@v1.2.0
         env:
-          IMAGE_TAG: v${{ github.event_name == 'workflow_run' && github.event.workflow_run.run_number || github.run_number }}
+          IMAGE_TAG: ${{ github.event.workflow_run.run_number }}
           DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
         with:
           host: ${{ secrets.EC2_HOST }}
