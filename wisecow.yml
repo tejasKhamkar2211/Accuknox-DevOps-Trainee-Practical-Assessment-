@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: wisecowlive
+spec:
+    replicas: 3
+    strategy:
+        type: RollingUpdate
+        rollingUpdate:
+            maxSurge: 3
+            maxUnavailable: 0
+    selector:
+        matchLabels:
+            wisecow: prod
+    template:
+        metadata:
+            labels:
+                wisecow: prod
+        spec:
+            containers:
+                - name: wisecow
+                  image: omkarkhamkar/wisecow:latest
+                  imagePullPolicy: Always
+                  ports:
+                    - containerPort: 4499
+
+                    
