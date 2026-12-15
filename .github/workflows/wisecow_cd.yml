@@ -16,13 +16,27 @@ jobs:
     environment: secrets
 
     steps:
-      - name: Connect to EC2 Master Node
+      - name: Connect to EC2 and Deploy
         uses: appleboy/ssh-action@v1.2.0
+        env:
+          IMAGE_TAG: v${{ github.event_name == 'workflow_run' && github.event.workflow_run.run_number || github.run_number }}
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          envs: IMAGE_TAG,DOCKER_USERNAME
           script: |
             echo "Connected to Kubernetes master node"
-            kubectl get nodes
-            kubectl get pods -A
+
+            echo "Deploying image: $DOCKER_USERNAME/wisecow:$IMAGE_TAG"
+
+            kubectl set image deployment/wisecowlive \
+              wisecow=$DOCKER_USERNAME/wisecow:$IMAGE_TAG
+
+            kubectl rollout status deployment/wisecowlive
+
+            echo "Deployment successful"
+
+            kubectl get pods
+            kubectl get deployment wisecowlive
