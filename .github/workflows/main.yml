@@ -9,7 +9,7 @@ on:
 jobs:
   docker:
     runs-on: ubuntu-latest
-    environment: Configure
+    environment: secrets
 
     steps:
       - name: checkout repository
