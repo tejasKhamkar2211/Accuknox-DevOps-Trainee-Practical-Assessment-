@@ -1,16 +1,19 @@
 name: wisecow k8s deployment
+
 on:
   workflow_run:
-    workflows: ["wisecow_ci"]
-    types: [completed]
-    branches: [main]
-  workflow_dispatch:
+    workflows: ["wisecow CICD"]
+    types:
+      - completed
+    branches:
+      - main
 
+  workflow_dispatch:
 
 jobs:
   k8s_deployment:
     runs-on: ubuntu-latest
-    environment: secrets
+    environment: Configure
 
     steps:
       - name: Connect to EC2 Master Node
