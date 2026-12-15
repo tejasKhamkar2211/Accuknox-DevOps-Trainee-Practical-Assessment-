@@ -1,1 +1,25 @@
 name: wisecow k8s deployment
+on:
+  workflow_run:
+    workflows: ["wisecow_ci"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+
+jobs:
+  k8s_deployment:
+    runs-on: ubuntu-latest
+    environment: secrets
+
+    steps:
+      - name: Connect to EC2 Master Node
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            echo "Connected to Kubernetes master node"
+            kubectl get nodes
+            kubectl get pods -A
