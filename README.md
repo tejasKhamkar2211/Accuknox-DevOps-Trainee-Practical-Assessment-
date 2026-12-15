@@ -65,12 +65,7 @@ Final Output – Secure HTTPS Access
 
 
 
-
-   
-
-
-
-6. 
+Note: After successfully completing this assessment, I have removed all AWS networking configurations and associated resources to avoid unnecessary AWS charges and additional billing. The infrastructure was dismantled only after verifying the successful implementation and functionality of the application.
  
 
 
