@@ -1,16 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-    name: csnodeportservice
-
+  name: wisecow-loadbalancer
 spec:
-
-    type:  NodePort 
-    selector:
-        
-        wisecow: prod
-    ports:
-      - protocol: TCP
-        port: 80
-        targetPort: 4499
-        nodePort: 30001
+  type: LoadBalancer
+  selector:
+    wisecow: prod
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 4499
