@@ -25,3 +25,6 @@ jobs:
       - name: Push Docker Image
         run: |
           docker push ${{ secrets.DOCKER_USERNAME }}/wisecow:latest    
+
+      - name: Log out From docker Hub
+        run: docker logout
